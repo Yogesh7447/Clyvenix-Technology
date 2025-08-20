@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Contact Clyvenix Technology for innovative IT solutions and services."/>
+  <title>Contact Us - Clyvenix Technology</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --primary-color:#d32f2f;
+      --secondary-color:#2d3748;
+      --light-color:#f8f9fa;
+      --dark-color:#212529;
+      --text-color:#333;
+      --white:#fff;
+      --black:#000;
+      --transition:all .3s ease;
+      --shadow:0 4px 12px rgba(0,0,0,.1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height:1.6;color:var(--text-color);
+      background:var(--light-color);overflow-x:hidden;padding-top:80px;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{
+      background:var(--black);box-shadow:0 2px 10px rgba(0,0,0,.3);
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      transition:transform .3s ease-out;transform-style:preserve-3d;
+    }
+    header:hover{transform:perspective(1000px) rotateX(2deg) rotateY(2deg)}
+    header .container{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 20px;transform:translateZ(20px)
+    }
+    .logo{display:flex;align-items:center;font-size:1.5rem;font-weight:700;color:var(--primary-color)}
+    .logo img{height:100px;margin-right:10px}
+    nav{display:flex;align-items:center}
+    .nav-links{display:flex;list-style:none;gap:15px}
+    .nav-links a{
+      color:var(--white);text-decoration:none;font-weight:500;
+      padding:8px 12px;border-radius:4px;position:relative;transition:var(--transition);white-space:nowrap;
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--primary-color);background:rgba(211,47,47,.1)}
+    .nav-links a::after{
+      content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+      width:0;height:2px;background:var(--primary-color);transition:var(--transition)
+    }
+    .nav-links a:hover::after,.nav-links a.active::after{width:80%}
+    .hamburger{display:none;flex-direction:column;cursor:pointer;padding:10px}
+    .hamburger .line{width:25px;height:3px;background:var(--white);margin:3px 0;transition:var(--transition)}
+
+    /* Contact section */
+    .contact-section{padding:60px 0;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%)}
+    h1{text-align:center;margin-bottom:40px;color:var(--dark-color);font-size:2.4rem;font-weight:700}
+    .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+
+    .card{
+      background:var(--white);padding:28px;border-radius:12px;box-shadow:var(--shadow)
+    }
+    .card h2{font-size:1.2rem;margin-bottom:18px;color:var(--secondary-color);letter-spacing:.3px}
+
+    .form-group{position:relative;margin-bottom:20px}
+    .form-group input,.form-group textarea{
+      width:100%;padding:12px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:1rem;transition:var(--transition)
+    }
+    .form-group textarea{min-height:120px;resize:vertical}
+    .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(211,47,47,.12)}
+    .form-group label{
+      position:absolute;left:12px;top:12px;font-size:.92rem;color:#888;background:#fff;padding:0 6px;transition:var(--transition);pointer-events:none
+    }
+    .form-group input:focus+label,
+    .form-group input:not(:placeholder-shown)+label,
+    .form-group textarea:focus+label,
+    .form-group textarea:not(:placeholder-shown)+label{
+      top:-10px;left:10px;font-size:.75rem;color:var(--primary-color)
+    }
+    .submit-btn{
+      width:100%;background:var(--primary-color);color:#fff;border:0;border-radius:10px;
+      padding:13px 18px;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition)
+    }
+    .submit-btn:hover{background:#b71c1c;transform:translateY(-2px)}
+    .submit-btn[disabled]{opacity:.7;cursor:not-allowed}
+
+    .info-item{display:flex;align-items:flex-start;gap:12px;margin:12px 0}
+    .info-item i{color:var(--primary-color);font-size:1.1rem;line-height:1.6}
+    .info-item span, .info-item a{color:var(--text-color);text-decoration:none}
+
+    .map-wrap{margin-top:16px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+    .map-wrap iframe{width:100%;height:320px;border:0}
+
+    /* Thank you modal */
+    .thank-you{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1100;
+      align-items:center;justify-content:center;padding:16px
+    }
+    .thank-you .box{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:28px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .thank-you h3{color:var(--primary-color);font-size:1.6rem;margin-bottom:8px}
+    .thank-you p{color:#555;margin-bottom:16px}
+    .thank-you button{
+      background:var(--primary-color);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer
+    }
+
+    /* Footer */
+    footer{background:var(--secondary-color);color:#fff;padding:60px 0 0;margin-top:80px}
+    .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+    .footer-logo img{height:150px;margin-bottom:14px}
+    .footer-logo p{color:rgba(255,255,255,.8)}
+    .footer-links h3,.footer-newsletter h3{font-size:1.15rem;margin-bottom:14px;position:relative;padding-bottom:8px}
+    .footer-links h3::after,.footer-newsletter h3::after{
+      content:'';position:absolute;bottom:0;left:0;width:50px;height:2px;background:var(--primary-color)
+    }
+    .footer-links ul{list-style:none}
+    .footer-links li{margin:8px 0}
+    .footer-links a{color:rgba(255,255,255,.85);text-decoration:none;transition:var(--transition)}
+    .footer-links a:hover{color:var(--primary-color);padding-left:5px}
+    .footer-newsletter form{display:flex;margin-top:10px}
+    .footer-newsletter input{flex:1;padding:10px;border:0;border-radius:6px 0 0 6px;outline:none}
+    .footer-newsletter button{border:0;border-radius:0 6px 6px 0;padding:10px 14px;background:#fff;color:#000;cursor:pointer}
+    .footer-newsletter button:hover{background:var(--primary-color);color:#fff}
+    .footer-bottom{text-align:center;padding:26px 0;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:.95rem}
+
+    /* Responsive */
+    @media (max-width:992px){
+      .contact-wrapper{grid-template-columns:1fr}
+      .nav-links{gap:10px}
+      .nav-links a{padding:8px 10px;font-size:.95rem}
+    }
+    @media (max-width:768px){
+      body{padding-top:70px}
+      .hamburger{display:flex}
+      .nav-links{
+        position:fixed;top:70px;left:-100%;width:100%;height:calc(100vh - 70px);
+        background:var(--black);flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;
+        padding-top:40px;transition:var(--transition)
+      }
+      .nav-links.active{left:0}
+      .nav-links a{font-size:1.1rem;padding:14px 18px}
+      .footer-content{text-align:center}
+      .footer-links h3::after,.footer-newsletter h3::after{left:50%;transform:translateX(-50%)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky-header">
+    <div class="container">
+      <div class="logo">
+        <img src="logo.png" alt="Clyvenix Logo" onerror="this.onerror=null;this.src='';"/>
+        <span></span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="vision.html">Vision</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="hamburger" aria-label="open menu" aria-expanded="false">
+          <div class="line"></div><div class="line"></div><div class="line"></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact -->
+  <section class="contact-section">
+    <div class="container">
+      <h1>Contact Us</h1>
+
+      <div class="contact-wrapper">
+        <!-- Form -->
+        <div class="card">
+          <h2>Send us a message</h2>
+          <form id="contactForm" action="https://formspree.io/f/mnnzkzjb" method="POST">
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder=" " required/>
+              <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="_replyto" placeholder=" " required/>
+              <label for="email">Your Email</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" name="phone" placeholder=" "/>
+              <label for="phone">Your Phone</label>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" placeholder=" " required></textarea>
+              <label for="message">Your Message</label>
+            </div>
+
+            <!-- Optional: Subject + Send to -->
+            <input type="hidden" name="_subject" value="New inquiry from Clyvenix Contact Page"/>
+            <input type="hidden" name="_to" value="yogeshshinde73802@gmail.com"/>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Company Info + Google Map -->
+        <div class="card">
+          <h2>Company Information</h2>
+
+          <div class="info-item">
+            <i class="fas fa-building"></i>
+            <span><strong>Clyvenix Technology & Services Pvt. Ltd.</strong></span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>#204 Sapphire Chambers, First Floor, Suite No.1137, Baner Road, Baner, Pune – 411045</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <span>+91 7498 187 185</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <span>contactus@clyvenixtechservices.online</span>
+          </div>
+          <div class="info-item">
+            <!-- <i class="fas fa-globe"></i>
+
+
+            <a href="http://www.clyvenix.com" target="_blank" rel="noopener">www.clyvenix.com</a> -->
+
+            
+          </div>
+
+          <div class="map-wrap" aria-label="Google Map showing Baner, Pune">
+            <!-- Google Map Embed (Baner, Pune near your coords 18.5568181, 73.7947045) -->
+            <iframe
+              src="https://www.google.com/maps?q=18.5568181,73.7947045&hl=en&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div class="thank-you" id="thankYou">
+      <div class="box">
+        <h3>Thank You!</h3>
+        <p>Your message has been sent successfully. We’ll get back to you soon.</p>
+        <button type="button" id="closeThanks">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Clyvenix Logo" onerror="this.onerror=null;this.src='';">
+          <p>Empowering Innovation, Inspiring Careers</p>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="vision.html">Vision</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Newsletter</h3>
+          <p>Subscribe to our newsletter for the latest updates.</p>
+          <form onsubmit="event.preventDefault();alert('Subscribed!');this.reset();">
+            <input type="email" placeholder="Your Email" required>
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Clyvenix Technology & Services Pvt Ltd. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar: mobile toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+          const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+          hamburger.setAttribute('aria-expanded', String(!expanded));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+            navLinks.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        navLinks.addEventListener('click', (e) => {
+          if (e.target.tagName === 'A') {
+            navLinks.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Smooth scroll for in-page links
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href');
+          if (id.length > 1) {
+            e.preventDefault();
+            const target = document.querySelector(id);
+            target && target.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        });
+      });
+
+      // Formspree submit (AJAX)
+      const form = document.getElementById('contactForm');
+      const thankYou = document.getElementById('thankYou');
+      const closeThanks = document.getElementById('closeThanks');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.submit-btn');
+        btn.disabled = true; btn.textContent = 'Sending…';
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+          });
+
+          if (res.ok) {
+            form.reset();
+            thankYou.style.display = 'flex';
+          } else {
+            const data = await res.json().catch(()=> ({}));
+            alert(data.errors?.[0]?.message || '❌ Oops! Something went wrong. Please try again.');
+          }
+        } catch (err) {
+          alert('❌ Network error. Please try again.');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Send Message';
+        }
+      });
+
+      closeThanks.addEventListener('click', () => {
+        thankYou.style.display = 'none';
+      });
+      thankYou.addEventListener('click', (e) => {
+        if (e.target === thankYou) thankYou.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

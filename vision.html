@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the vision and partnerships of Clyvenix Technology & Services, driving innovation in technology, finance, and creativity.">
+    <meta name="keywords" content="Clyvenix, vision, partnerships, technology, innovation, StakeBite, CustomTee Lab">
+    <title>Vision & Partnerships - Clyvenix Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d32f2f; /* Retained from header/footer */
+            --secondary-color: #2d3748;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #1f2937;
+            --white: #ffffff;
+            --black: #000000;
+            --transition: all 0.3s ease;
+            --accent-color: #f3f4f6;
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --accent-blue: #1e40af;
+            --accent-gray: #6b7280;
+            --accent-silver: #d1d5db;
+            --gradient-1: linear-gradient(135deg, #1e40af, #60a5fa);
+            --gradient-2: linear-gradient(135deg, #6b7280, #9ca3af);
+            --gradient-3: linear-gradient(135deg, #60a5fa, #e5e7eb);
+            --vision-bg: linear-gradient(135deg, #ffedd5, #fed7aa); /* Soft peach gradient for Vision */
+            --partnership-bg: linear-gradient(135deg, #ccfbf1, #99f6e4); /* Light teal gradient for Partnerships */
+            --card-border-color: #1e40af; /* Color for the left border of vision and partnership cards */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            padding-top: 80px;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles (Unchanged) */
+        header {
+            background-color: var(--black);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+            transition: transform 0.3s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        header:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            transform: translateZ(20px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo img {
+            height: 100px;
+            margin-right: 10px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+            background-color: rgba(211, 47, 47, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 80%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 10px;
+            margin-left: auto;
+        }
+
+        .hamburger .line {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        .hamburger.active .line:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active .line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .line:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Vision Section */
+        .vision-section {
+            padding: 120px 0;
+            background: var(--vision-bg); /* Soft peach gradient */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926') no-repeat center center/cover;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+            position: relative;
+            text-transform: capitalize;
+            letter-spacing: 1px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+            color: var(--accent-gray);
+            margin-bottom: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .vision-box {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(229, 231, 235, 0.3);
+            border-left: 4px solid var(--card-border-color); /* Added left border */
+        }
+
+        .vision-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary-color); /* Change border color on hover */
+        }
+
+        .vision-box ul {
+            list-style: none;
+            text-align: left;
+            font-size: 1.15rem;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .vision-box ul li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .vision-box ul li:hover {
+            background: rgba(243, 244, 246, 0.3);
+            transform: translateX(8px);
+        }
+
+        .vision-box ul li i {
+            color: var(--primary-color);
+            margin-right: 16px;
+            font-size: 1.25rem;
+            margin-top: 4px;
+            transition: var(--transition);
+        }
+
+        .vision-box ul li:hover i {
+            color: var(--accent-blue);
+            transform: scale(1.1);
+        }
+
+        .vision-box ul li h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-right: 8px;
+        }
+
+        /* Partnership Section */
+        .partnership-section {
+            padding: 120px 0;
+            background: var(--partnership-bg); /* Light teal gradient */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partnership-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926') no-repeat center center/cover;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .partnership-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(229, 231, 235, 0.3);
+            text-align: center;
+            position: relative;
+            border-left: 4px solid var(--card-border-color); /* Left border for partnership cards */
+        }
+
+        .partnership-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary-color); /* Change border color on hover */
+        }
+
+        .partnership-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .partnership-card:hover .partnership-image {
+            transform: scale(1.02);
+        }
+
+        .partnership-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .partnership-description {
+            font-size: 1rem;
+            color: var(--accent-gray);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .partnership-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--gradient-1);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partnership-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: var(--gradient-3);
+        }
+
+        .partnership-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .partnership-button:hover::before {
+            left: 100%;
+        }
+
+        /* Footer Styles (Unchanged) */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 60px 0 0;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .footer-links h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-newsletter h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-newsletter h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-newsletter form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .footer-newsletter button {
+            background-color: var(--white);
+            color: var(--black);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter button:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes ripple3D {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .vision-box {
+                padding: 32px;
+            }
+
+            .partnership-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 250px;
+                height: calc(100vh - 80px);
+                background-color: var(--black);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 50px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 15px 20px;
+                color: var(--white);
+            }
+
+            .vision-section,
+            .partnership-section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: clamp(2rem, 4.5vw, 2.5rem);
+            }
+
+            .section-subtitle {
+                font-size: clamp(1rem, 2.2vw, 1.15rem);
+            }
+
+            .vision-box {
+                padding: 24px;
+            }
+
+            .partnership-image {
+                height: 180px;
+            }
+
+            .partnership-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .section-title {
+                font-size: clamp(1.8rem, 4vw, 2.2rem);
+            }
+
+            .section-subtitle {
+                font-size: clamp(0.9rem, 2vw, 1rem);
+            }
+
+            .vision-box {
+                padding: 20px;
+            }
+
+            .vision-box ul {
+                font-size: 1rem;
+            }
+
+            .partnership-image {
+                height: 140px;
+            }
+
+            .partnership-title {
+                font-size: 1.3rem;
+            }
+
+            .partnership-description {
+                font-size: 0.95rem;
+            }
+
+            .partnership-button {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links h3::after,
+            .footer-newsletter h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Accessibility */
+        .vision-box ul li:focus,
+        .partnership-card:focus-within,
+        .partnership-button:focus {
+            outline: 3px solid var(--accent-blue);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky-header">
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="Clyvenix Logo">
+                <span></span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">AboutUs</a></li>
+                    <li><a href="vision.html" class="active">Vision</a></li>
+                    <li><a href="mission.html">Mission</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="hamburger">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="vision-section" id="vision" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title">Our Vision</h2>
+                <p class="section-subtitle">Pioneering innovation to transform industries and empower communities.</p>
+                <div class="vision-box" data-aos="zoom-in" data-aos-delay="100">
+                    <ul>
+                        <li tabindex="0"><i class="fas fa-rocket"></i> <h3>Industry Leadership</h3>: Establishing Clyvenix as a trailblazer in technology and innovation.</li>
+                        <li tabindex="0"><i class="fas fa-cogs"></i> <h3>Transformative Solutions</h3>: Delivering cutting-edge IT solutions to drive progress.</li>
+                        <li tabindex="0"><i class="fas fa-hand-holding-usd"></i> <h3>Investment Opportunities</h3>: Fostering growth through strategic financial partnerships like StakeBite.</li>
+                        <li tabindex="0"><i class="fas fa-paint-brush"></i> <h3>Creative Ventures</h3>: Empowering artistic expression through brands like CustomTee Lab and Aaayesh’s Touch.</li>
+                        <li tabindex="0"><i class="fas fa-users"></i> <h3>Customer-Centric Approach</h3>: Prioritizing the needs of individuals and businesses.</li>
+                        <li tabindex="0"><i class="fas fa-globe"></i> <h3>Integrated Ecosystem</h3>: Uniting technology, finance, and creativity for holistic impact.</li>
+                        <li tabindex="0"><i class="fas fa-leaf"></i> <h3>Sustainable Impact</h3>: Creating lasting value and enriching lives responsibly.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="partnership-section" id="partnerships" data-aos="fade-up">
+            <div class="container">
+                <h2 class="section-title">Our Partnerships</h2>
+                <p class="section-subtitle">Collaborating with visionary brands to drive innovation and growth.</p>
+                <div class="partnership-grid">
+                    <div class="partnership-card" data-aos="zoom-in" data-aos-delay="100" tabindex="0">
+                        <img src="StakeByteCapital_1.jpg" alt="StakeBite Partnership" class="partnership-image" aria-label="StakeBite Partnership">
+                        <h3 class="partnership-title">StakeBite Capital</h3>
+                        <p class="partnership-description">Our channel partner in financial innovation, empowering wealth creation through strategic investments and opportunities.</p>
+                        
+                    </div>
+                    <div class="partnership-card" data-aos="zoom-in" data-aos-delay="200" tabindex="0">
+                        <img src="Custom.png" alt="CustomTee Lab Partnership" class="partnership-image" aria-label="CustomTee Lab Partnership">
+                        <h3 class="partnership-title">CustomTee Lab</h3>
+                        <p class="partnership-description">A subsidiary brand revolutionizing personalized apparel with creative designs and premium quality.</p>
+                        
+                    </div>
+                    <div class="partnership-card" data-aos="zoom-in" data-aos-delay="300" tabindex="0">
+                        <img src="Aayesha'sTouch_1.jpg" alt="Aaayesh’s Touch Partnership" class="partnership-image" aria-label="Aaayesh’s Touch Partnership">
+                        <h3 class="partnership-title">Aaayesh’s Touch</h3>
+                        <p class="partnership-description">A subsidiary brand offering unique, handcrafted creations that blend artistry and innovation.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logo.png" alt="Clyvenix Logo">
+                    <p>Empowering Innovation, Inspiring Careers</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#vision">Vision</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#mission">Mission</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Clyvenix Technology & Services Pvt Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    hamburger.classList.toggle('active');
+                });
+
+                navLinks.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'A') {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            AOS.init({
+                duration: 800,
+                easing: 'ease-out',
+                once: true,
+                offset: 100
+            });
+
+            const partnershipCards = document.querySelectorAll('.partnership-card');
+            partnershipCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'A') {
+                        const ripple = document.createElement('div');
+                        const rect = this.getBoundingClientRect();
+                        const size = Math.max(rect.width, rect.height);
+                        const x = e.clientX - rect.left - size / 2;
+                        const y = e.clientY - rect.top - size / 2;
+
+                        ripple.style.cssText = `
+                            position: absolute;
+                            width: ${size}px;
+                            height: ${size}px;
+                            top: ${y}px;
+                            left: ${x}px;
+                            background: radial-gradient(circle, rgba(209, 213, 219, 0.3) 0%, transparent 70%);
+                            border-radius: 50%;
+                            transform: scale(0);
+                            animation: ripple3D 0.5s ease-out;
+                            pointer-events: none;
+                            z-index: 1;
+                        `;
+
+                        this.appendChild(ripple);
+                        setTimeout(() => ripple.remove(), 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
